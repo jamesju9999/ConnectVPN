@@ -14,9 +14,11 @@
 		84598A413AB94F7D5A3C6436 /* VPNManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CABCE8537215F52E11151D3 /* VPNManagerTests.swift */; };
 		9284A186C105E839224EE67E /* ConnectVPNApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B83B6844BC23C6BD745EC08 /* ConnectVPNApp.swift */; };
 		98A41DA8AB071F7ED9D4694C /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6914B460DC023D660D425D5D /* SettingsView.swift */; };
+		A323D09EF21F7F8FE928571A /* Connect2ARESVPN.command in Resources */ = {isa = PBXBuildFile; fileRef = DDD9E82BDFBD6C08086BEACE /* Connect2ARESVPN.command */; };
 		B859B810723AB887E0E13047 /* PopoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 478C835ABDE7F28A726A9173 /* PopoverView.swift */; };
 		DC52B78ACFDEBF92FBD2E43C /* ConnectVPNTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4741A40CEF139DE2D5A71B21 /* ConnectVPNTests.swift */; };
 		E66B512B20D10664656B0130 /* KeychainHelperTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4218ABC0B4274F5C5FC55EA1 /* KeychainHelperTests.swift */; };
+		EF817F1DB91E781A48F08804 /* SudoersSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAB6DD4D20998DD46FB8F715 /* SudoersSetupView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -41,9 +43,11 @@
 		95BFED10AB725C3601568969 /* ConnectVPN.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ConnectVPN.entitlements; sourceTree = "<group>"; };
 		A0E9FCB6FA6E47C2134EDAF8 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		AD32E64D226BD3B8C04CA585 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		BAB6DD4D20998DD46FB8F715 /* SudoersSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SudoersSetupView.swift; sourceTree = "<group>"; };
 		CBB9DB763E84E84150076196 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		D55049D9C70AC4AEB9E3256A /* VPNManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VPNManager.swift; sourceTree = "<group>"; };
 		D87E86C37319038E0EF0D486 /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
+		DDD9E82BDFBD6C08086BEACE /* Connect2ARESVPN.command */ = {isa = PBXFileReference; path = Connect2ARESVPN.command; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -76,6 +80,7 @@
 		B5246420B87D3F3A1D6D0A56 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				DDD9E82BDFBD6C08086BEACE /* Connect2ARESVPN.command */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -95,6 +100,7 @@
 			children = (
 				478C835ABDE7F28A726A9173 /* PopoverView.swift */,
 				6914B460DC023D660D425D5D /* SettingsView.swift */,
+				BAB6DD4D20998DD46FB8F715 /* SudoersSetupView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -188,6 +194,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				7A2C2010E424F0F1DDA165A8 /* Assets.xcassets in Resources */,
+				A323D09EF21F7F8FE928571A /* Connect2ARESVPN.command in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -203,6 +210,7 @@
 				4C0767887C07C9262666DF0A /* KeychainHelper.swift in Sources */,
 				B859B810723AB887E0E13047 /* PopoverView.swift in Sources */,
 				98A41DA8AB071F7ED9D4694C /* SettingsView.swift in Sources */,
+				EF817F1DB91E781A48F08804 /* SudoersSetupView.swift in Sources */,
 				11A2680ABCF3FE0828E1F6BB /* VPNManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

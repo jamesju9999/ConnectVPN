@@ -34,6 +34,7 @@ struct SettingsView: View {
                 }
             }
             .formStyle(.grouped)
+            .scrollDisabled(true)
 
             if let error = validationError {
                 Text(error)

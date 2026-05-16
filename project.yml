@@ -20,6 +20,8 @@ targets:
       - path: ConnectVPN
         excludes:
           - "**/*.bak"
+    resources:
+      - path: ConnectVPN/Resources
     info:
       path: ConnectVPN/Info.plist
       properties:

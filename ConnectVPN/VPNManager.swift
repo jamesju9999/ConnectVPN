@@ -104,6 +104,7 @@ class VPNManager: ObservableObject {
         let tmpConfigPath = tmpConfig.path
 
         let pipe = Pipe()
+        proc.standardInput = FileHandle.nullDevice
         proc.standardOutput = pipe
         proc.standardError = pipe
 
@@ -119,6 +120,7 @@ class VPNManager: ObservableObject {
         proc.terminationHandler = { [weak self] _ in
             try? FileManager.default.removeItem(atPath: tmpConfigPath)
             Task { @MainActor [weak self] in
+                self?.process = nil
                 self?.status = .disconnected
                 self?.stopTimer()
                 self?.vpnIP = ""
@@ -136,9 +138,16 @@ class VPNManager: ObservableObject {
     }
 
     func disconnect() {
+        // Update UI immediately — don't wait for terminationHandler
         status = .disconnected
+        stopTimer()
+        vpnIP = ""
+        appendLog("正在斷線...")
+
+        // Send SIGTERM first (graceful), then SIGINT as fallback.
+        // Keep process reference so terminationHandler can still fire for cleanup.
+        process?.terminate()
         process?.interrupt()
-        process = nil
     }
 
     // MARK: - Private helpers

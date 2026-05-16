@@ -46,9 +46,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         popover = NSPopover()
         popover.contentSize = NSSize(width: 300, height: 430)
         popover.behavior = .transient
-        popover.contentViewController = NSHostingController(
-            rootView: PopoverView().environmentObject(vpnManager)
-        )
+        // contentViewController is set lazily in togglePopover to avoid
+        // macOS 26 NSHostingView constraint assertion before first display.
     }
 
     @objc private func togglePopover() {
@@ -56,6 +55,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         if popover.isShown {
             popover.performClose(nil)
         } else {
+            if popover.contentViewController == nil {
+                popover.contentViewController = NSHostingController(
+                    rootView: PopoverView().environmentObject(vpnManager)
+                )
+            }
             popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
             popover.contentViewController?.view.window?.makeKey()
         }
@@ -74,13 +78,16 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             contentRect: NSRect(x: 0, y: 0, width: 420, height: 420),
             styleMask: [.titled, .closable],
             backing: .buffered,
-            defer: false
+            defer: true
         )
+        window.isReleasedWhenClosed = false
         window.center()
         window.title = "ConnectVPN 設定"
-        window.contentViewController = NSHostingController(
+        let hostingView = NSHostingView(
             rootView: SettingsView(onDismiss: { [weak window] in window?.close() })
         )
+        if #available(macOS 13, *) { hostingView.sizingOptions = [] }
+        window.contentView = hostingView
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
         NotificationCenter.default.addObserver(forName: NSWindow.willCloseNotification,
@@ -97,27 +104,30 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         let sudoersFile = "/etc/sudoers.d/openfortivpn"
         guard !FileManager.default.fileExists(atPath: sudoersFile) else { return }
 
-        Task {
-            try? await Task.sleep(for: .milliseconds(500))
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
+            guard let self else { return }
             let window = NSWindow(
                 contentRect: NSRect(x: 0, y: 0, width: 520, height: 220),
                 styleMask: [.titled, .closable],
                 backing: .buffered,
-                defer: false
+                defer: true
             )
+            window.isReleasedWhenClosed = false
             window.center()
             window.title = "首次設定"
-            window.contentViewController = NSHostingController(
+            let hostingView = NSHostingView(
                 rootView: SudoersSetupView(onDismiss: { [weak window] in window?.close() })
             )
+            if #available(macOS 13, *) { hostingView.sizingOptions = [] }
+            window.contentView = hostingView
+            window.makeKeyAndOrderFront(nil)
+            NSApp.activate(ignoringOtherApps: true)
             NotificationCenter.default.addObserver(forName: NSWindow.willCloseNotification,
                                                     object: window,
                                                     queue: .main) { [weak self] _ in
                 self?.sudoersWindow = nil
             }
-            window.makeKeyAndOrderFront(nil)
-            NSApp.activate(ignoringOtherApps: true)
-            sudoersWindow = window
+            self.sudoersWindow = window
         }
     }
 
