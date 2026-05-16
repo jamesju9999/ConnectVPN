@@ -45,6 +45,10 @@ class VPNManager: ObservableObject {
     // MARK: - Public interface
 
     func connect() {
+        Task { await connectAsync() }
+    }
+
+    private func connectAsync() async {
         guard status == .disconnected else { return }
 
         let defaults = UserDefaults.standard
@@ -62,7 +66,8 @@ class VPNManager: ObservableObject {
             appendLog("錯誤：請先在設定中填入固定密碼與 OTP Secret")
             return
         }
-        guard let otp = generateOTP(secret: otpSecret) else {
+        let otp = await Task.detached { self.generateOTP(secret: otpSecret) }.value
+        guard let otp else {
             appendLog("錯誤：無法產生 OTP，請確認 oathtool 已安裝（brew install oath-toolkit）")
             return
         }
@@ -75,9 +80,28 @@ class VPNManager: ObservableObject {
         appendLog("正在計算 OTP...")
         appendLog("準備連線到 \(host):\(port) ...")
 
+        // Write temp config file (not visible in ps)
+        let tmpConfig = FileManager.default.temporaryDirectory
+            .appendingPathComponent("connectvpn_\(UUID().uuidString).conf")
+        let configContent = "host = \(host)\nport = \(port)\nusername = \(user)\npassword = \(fullPassword)\n"
+        do {
+            try configContent.write(to: tmpConfig, atomically: true, encoding: .utf8)
+            try FileManager.default.setAttributes(
+                [.posixPermissions: NSNumber(value: 0o600)],
+                ofItemAtPath: tmpConfig.path
+            )
+        } catch {
+            appendLog("錯誤：無法建立暫存設定檔：\(error.localizedDescription)")
+            status = .disconnected
+            return
+        }
+
         let proc = Process()
         proc.executableURL = URL(fileURLWithPath: "/usr/bin/sudo")
-        proc.arguments = [binaryPath, "\(host):\(port)", "-u", user, "-p", fullPassword]
+        proc.arguments = [binaryPath, "--config", tmpConfig.path]
+
+        // Clean up temp file after process ends
+        let tmpConfigPath = tmpConfig.path
 
         let pipe = Pipe()
         proc.standardOutput = pipe
@@ -93,6 +117,7 @@ class VPNManager: ObservableObject {
         }
 
         proc.terminationHandler = { [weak self] _ in
+            try? FileManager.default.removeItem(atPath: tmpConfigPath)
             Task { @MainActor [weak self] in
                 self?.status = .disconnected
                 self?.stopTimer()
@@ -111,13 +136,14 @@ class VPNManager: ObservableObject {
     }
 
     func disconnect() {
+        status = .disconnected
         process?.interrupt()
         process = nil
     }
 
     // MARK: - Private helpers
 
-    private func generateOTP(secret: String) -> String? {
+    private nonisolated func generateOTP(secret: String) -> String? {
         let proc = Process()
         proc.executableURL = URL(fileURLWithPath: "/usr/bin/env")
         proc.arguments = ["oathtool", "--totp", "-b", secret]
@@ -157,16 +183,24 @@ class VPNManager: ObservableObject {
 
     private func appendLog(_ text: String) {
         logOutput += text + "\n"
+        // Keep last 200 lines to prevent unbounded memory growth
+        let lines = logOutput.components(separatedBy: "\n")
+        if lines.count > 200 {
+            logOutput = lines.suffix(200).joined(separator: "\n")
+        }
     }
 
     private func startTimer() {
+        guard timer == nil else { return }
         connectTime = Date()
-        timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
+        let t = Timer(timeInterval: 1, repeats: true) { [weak self] _ in
             guard let self, let start = self.connectTime else { return }
             Task { @MainActor in
                 self.connectedDuration = Date().timeIntervalSince(start)
             }
         }
+        RunLoop.main.add(t, forMode: .common)
+        timer = t
     }
 
     private func stopTimer() {
