@@ -12,10 +12,16 @@ enum KeychainHelper {
             kSecAttrAccount: key
         ]
         let attributes: [CFString: Any] = [kSecValueData: data]
-        if SecItemUpdate(query as CFDictionary, attributes as CFDictionary) == errSecItemNotFound {
+        let updateStatus = SecItemUpdate(query as CFDictionary, attributes as CFDictionary)
+        if updateStatus == errSecItemNotFound {
             var addQuery = query
             addQuery[kSecValueData] = data
-            SecItemAdd(addQuery as CFDictionary, nil)
+            let addStatus = SecItemAdd(addQuery as CFDictionary, nil)
+            if addStatus != errSecSuccess {
+                print("KeychainHelper.save: SecItemAdd failed with status \(addStatus)")
+            }
+        } else if updateStatus != errSecSuccess {
+            print("KeychainHelper.save: SecItemUpdate failed with status \(updateStatus)")
         }
     }
 

@@ -26,6 +26,7 @@ final class KeychainHelperTests: XCTestCase {
     }
 
     func testLoadMissingKey() {
-        XCTAssertNil(KeychainHelper.load(key: "nonexistent_key_xyz_abc"))
+        let missingKey = "missing_\(UUID().uuidString)"
+        XCTAssertNil(KeychainHelper.load(key: missingKey))
     }
 }
