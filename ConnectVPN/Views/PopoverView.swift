@@ -79,7 +79,7 @@ struct PopoverView: View {
                 .frame(height: 80)
                 .background(Color.black.opacity(0.85))
                 .cornerRadius(4)
-                .onChange(of: vpnManager.logOutput) { _ in
+                .onChange(of: vpnManager.logOutput) {
                     proxy.scrollTo("logBottom", anchor: .bottom)
                 }
             }
