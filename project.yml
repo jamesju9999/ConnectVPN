@@ -2,7 +2,7 @@ name: ConnectVPN
 options:
   bundleIdPrefix: com.jamesju
   deploymentTarget:
-    macOS: "13.0"
+    macOS: "14.0"
   xcodeVersion: "16"
   generateEmptyDirectories: true
   indentWidth: 4
@@ -10,7 +10,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.9"
-    MACOSX_DEPLOYMENT_TARGET: "13.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
 
 targets:
   ConnectVPN:
