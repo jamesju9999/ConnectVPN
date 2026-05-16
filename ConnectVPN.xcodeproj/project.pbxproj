@@ -7,10 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		4C0767887C07C9262666DF0A /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = D87E86C37319038E0EF0D486 /* KeychainHelper.swift */; };
 		4E6C9EAA020856A1EA42AC9A /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBB9DB763E84E84150076196 /* AppDelegate.swift */; };
 		7A2C2010E424F0F1DDA165A8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A0E9FCB6FA6E47C2134EDAF8 /* Assets.xcassets */; };
 		9284A186C105E839224EE67E /* ConnectVPNApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B83B6844BC23C6BD745EC08 /* ConnectVPNApp.swift */; };
 		DC52B78ACFDEBF92FBD2E43C /* ConnectVPNTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4741A40CEF139DE2D5A71B21 /* ConnectVPNTests.swift */; };
+		E66B512B20D10664656B0130 /* KeychainHelperTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4218ABC0B4274F5C5FC55EA1 /* KeychainHelperTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -25,6 +27,7 @@
 
 /* Begin PBXFileReference section */
 		12A38C72B37419448B064C7C /* ConnectVPN.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ConnectVPN.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4218ABC0B4274F5C5FC55EA1 /* KeychainHelperTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelperTests.swift; sourceTree = "<group>"; };
 		4741A40CEF139DE2D5A71B21 /* ConnectVPNTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectVPNTests.swift; sourceTree = "<group>"; };
 		6B83B6844BC23C6BD745EC08 /* ConnectVPNApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectVPNApp.swift; sourceTree = "<group>"; };
 		7B426E764169CE5D09C66EFE /* ConnectVPNTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ConnectVPNTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -32,6 +35,7 @@
 		A0E9FCB6FA6E47C2134EDAF8 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		AD32E64D226BD3B8C04CA585 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		CBB9DB763E84E84150076196 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		D87E86C37319038E0EF0D486 /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -43,6 +47,7 @@
 				95BFED10AB725C3601568969 /* ConnectVPN.entitlements */,
 				6B83B6844BC23C6BD745EC08 /* ConnectVPNApp.swift */,
 				AD32E64D226BD3B8C04CA585 /* Info.plist */,
+				D87E86C37319038E0EF0D486 /* KeychainHelper.swift */,
 				B5246420B87D3F3A1D6D0A56 /* Resources */,
 				D6CF600D3FA887A732C59EA3 /* Views */,
 			);
@@ -70,6 +75,7 @@
 			isa = PBXGroup;
 			children = (
 				4741A40CEF139DE2D5A71B21 /* ConnectVPNTests.swift */,
+				4218ABC0B4274F5C5FC55EA1 /* KeychainHelperTests.swift */,
 			);
 			path = ConnectVPNTests;
 			sourceTree = "<group>";
@@ -182,6 +188,7 @@
 			files = (
 				4E6C9EAA020856A1EA42AC9A /* AppDelegate.swift in Sources */,
 				9284A186C105E839224EE67E /* ConnectVPNApp.swift in Sources */,
+				4C0767887C07C9262666DF0A /* KeychainHelper.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -190,6 +197,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				DC52B78ACFDEBF92FBD2E43C /* ConnectVPNTests.swift in Sources */,
+				E66B512B20D10664656B0130 /* KeychainHelperTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -209,6 +217,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -307,6 +316,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
