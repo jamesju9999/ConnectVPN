@@ -77,9 +77,16 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         )
         window.center()
         window.title = "ConnectVPN 設定"
-        window.contentViewController = NSHostingController(rootView: SettingsView())
+        window.contentViewController = NSHostingController(
+            rootView: SettingsView(onDismiss: { [weak window] in window?.close() })
+        )
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
+        NotificationCenter.default.addObserver(forName: NSWindow.willCloseNotification,
+                                                object: window,
+                                                queue: .main) { [weak self] _ in
+            self?.settingsWindow = nil
+        }
         settingsWindow = window
     }
 

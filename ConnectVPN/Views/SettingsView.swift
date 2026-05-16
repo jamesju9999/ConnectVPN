@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct SettingsView: View {
-    @Environment(\.dismiss) private var dismiss
+    var onDismiss: () -> Void = {}
 
     @State private var vpnHost = UserDefaults.standard.string(forKey: "vpnHost") ?? ""
     @State private var vpnPort = UserDefaults.standard.string(forKey: "vpnPort") ?? "443"
@@ -45,7 +45,7 @@ struct SettingsView: View {
 
             HStack {
                 Spacer()
-                Button("取消") { dismiss() }
+                Button("取消") { onDismiss() }
                     .keyboardShortcut(.cancelAction)
                 Button("儲存") { save() }
                     .keyboardShortcut(.defaultAction)
@@ -57,8 +57,12 @@ struct SettingsView: View {
     }
 
     private func save() {
-        guard !vpnHost.isEmpty, !vpnUser.isEmpty, !staticPass.isEmpty, !otpSecret.isEmpty else {
-            validationError = "Host、帳號、固定密碼與 OTP Secret 為必填"
+        guard !vpnHost.isEmpty, !vpnUser.isEmpty, !staticPass.isEmpty, !otpSecret.isEmpty, !openfortivpnPath.isEmpty else {
+            validationError = "所有欄位為必填"
+            return
+        }
+        guard let portNum = Int(vpnPort), portNum >= 1, portNum <= 65535 else {
+            validationError = "Port 必須是 1–65535 的數字"
             return
         }
         validationError = nil
@@ -68,6 +72,6 @@ struct SettingsView: View {
         UserDefaults.standard.set(openfortivpnPath, forKey: "openfortivpnPath")
         KeychainHelper.save(key: "staticPass", value: staticPass)
         KeychainHelper.save(key: "otpSecret", value: otpSecret)
-        dismiss()
+        onDismiss()
     }
 }
