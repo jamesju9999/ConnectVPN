@@ -6,41 +6,86 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		4E6C9EAA020856A1EA42AC9A /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBB9DB763E84E84150076196 /* AppDelegate.swift */; };
+		7A2C2010E424F0F1DDA165A8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A0E9FCB6FA6E47C2134EDAF8 /* Assets.xcassets */; };
+		9284A186C105E839224EE67E /* ConnectVPNApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B83B6844BC23C6BD745EC08 /* ConnectVPNApp.swift */; };
+		DC52B78ACFDEBF92FBD2E43C /* ConnectVPNTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4741A40CEF139DE2D5A71B21 /* ConnectVPNTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		58BBEC96D9AA9718F04F9ABA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 15CAE5947F3212A312998B6C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6884649330C2853DFF3FEB0E;
+			remoteInfo = ConnectVPN;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
-		0D2C3DB02FB80B3C00F118A3 /* ConnectVPN.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ConnectVPN.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		12A38C72B37419448B064C7C /* ConnectVPN.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ConnectVPN.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4741A40CEF139DE2D5A71B21 /* ConnectVPNTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectVPNTests.swift; sourceTree = "<group>"; };
+		6B83B6844BC23C6BD745EC08 /* ConnectVPNApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectVPNApp.swift; sourceTree = "<group>"; };
+		7B426E764169CE5D09C66EFE /* ConnectVPNTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ConnectVPNTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		95BFED10AB725C3601568969 /* ConnectVPN.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ConnectVPN.entitlements; sourceTree = "<group>"; };
+		A0E9FCB6FA6E47C2134EDAF8 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		AD32E64D226BD3B8C04CA585 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		CBB9DB763E84E84150076196 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		0D2C3DB22FB80B3C00F118A3 /* ConnectVPN */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
+/* Begin PBXGroup section */
+		44EE15A15A21BEC42A2F3F10 /* ConnectVPN */ = {
+			isa = PBXGroup;
+			children = (
+				CBB9DB763E84E84150076196 /* AppDelegate.swift */,
+				A0E9FCB6FA6E47C2134EDAF8 /* Assets.xcassets */,
+				95BFED10AB725C3601568969 /* ConnectVPN.entitlements */,
+				6B83B6844BC23C6BD745EC08 /* ConnectVPNApp.swift */,
+				AD32E64D226BD3B8C04CA585 /* Info.plist */,
+				B5246420B87D3F3A1D6D0A56 /* Resources */,
+				D6CF600D3FA887A732C59EA3 /* Views */,
+			);
 			path = ConnectVPN;
 			sourceTree = "<group>";
 		};
-/* End PBXFileSystemSynchronizedRootGroup section */
-
-/* Begin PBXFrameworksBuildPhase section */
-		0D2C3DAD2FB80B3C00F118A3 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXFrameworksBuildPhase section */
-
-/* Begin PBXGroup section */
-		0D2C3DA72FB80B3C00F118A3 = {
+		81C92F4CD6EEEC7B015046BB = {
 			isa = PBXGroup;
 			children = (
-				0D2C3DB22FB80B3C00F118A3 /* ConnectVPN */,
-				0D2C3DB12FB80B3C00F118A3 /* Products */,
+				44EE15A15A21BEC42A2F3F10 /* ConnectVPN */,
+				C9FE01B531A75D66FF57E0B6 /* ConnectVPNTests */,
+				F51CF0EB7C0F4641104BACCE /* Products */,
 			);
+			indentWidth = 4;
 			sourceTree = "<group>";
 		};
-		0D2C3DB12FB80B3C00F118A3 /* Products */ = {
+		B5246420B87D3F3A1D6D0A56 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				0D2C3DB02FB80B3C00F118A3 /* ConnectVPN.app */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		C9FE01B531A75D66FF57E0B6 /* ConnectVPNTests */ = {
+			isa = PBXGroup;
+			children = (
+				4741A40CEF139DE2D5A71B21 /* ConnectVPNTests.swift */,
+			);
+			path = ConnectVPNTests;
+			sourceTree = "<group>";
+		};
+		D6CF600D3FA887A732C59EA3 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		F51CF0EB7C0F4641104BACCE /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				12A38C72B37419448B064C7C /* ConnectVPN.app */,
+				7B426E764169CE5D09C66EFE /* ConnectVPNTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -48,91 +93,141 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		0D2C3DAF2FB80B3C00F118A3 /* ConnectVPN */ = {
+		2B570FFA522A8F81474B61C3 /* ConnectVPNTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 0D2C3DC02FB80B3D00F118A3 /* Build configuration list for PBXNativeTarget "ConnectVPN" */;
+			buildConfigurationList = 7271D80820A79E7ECDC237C0 /* Build configuration list for PBXNativeTarget "ConnectVPNTests" */;
 			buildPhases = (
-				0D2C3DAC2FB80B3C00F118A3 /* Sources */,
-				0D2C3DAD2FB80B3C00F118A3 /* Frameworks */,
-				0D2C3DAE2FB80B3C00F118A3 /* Resources */,
+				55131CD93D5A80CE7826B934 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9E94995FA49BB4263A598852 /* PBXTargetDependency */,
+			);
+			name = ConnectVPNTests;
+			packageProductDependencies = (
+			);
+			productName = ConnectVPNTests;
+			productReference = 7B426E764169CE5D09C66EFE /* ConnectVPNTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		6884649330C2853DFF3FEB0E /* ConnectVPN */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8C9161DFCA0B7CC70396AAC0 /* Build configuration list for PBXNativeTarget "ConnectVPN" */;
+			buildPhases = (
+				0B88C2D4B9C83A0B3CB3C3B8 /* Sources */,
+				E1D531CEC64869BED912CE1B /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
-			fileSystemSynchronizedGroups = (
-				0D2C3DB22FB80B3C00F118A3 /* ConnectVPN */,
-			);
 			name = ConnectVPN;
 			packageProductDependencies = (
 			);
 			productName = ConnectVPN;
-			productReference = 0D2C3DB02FB80B3C00F118A3 /* ConnectVPN.app */;
+			productReference = 12A38C72B37419448B064C7C /* ConnectVPN.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		0D2C3DA82FB80B3C00F118A3 /* Project object */ = {
+		15CAE5947F3212A312998B6C /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2650;
-				LastUpgradeCheck = 2650;
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
-					0D2C3DAF2FB80B3C00F118A3 = {
-						CreatedOnToolsVersion = 26.5;
+					6884649330C2853DFF3FEB0E = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
 					};
 				};
 			};
-			buildConfigurationList = 0D2C3DAB2FB80B3C00F118A3 /* Build configuration list for PBXProject "ConnectVPN" */;
+			buildConfigurationList = E632AE56611301D7EDFB98B4 /* Build configuration list for PBXProject "ConnectVPN" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
-				en,
 				Base,
+				en,
 			);
-			mainGroup = 0D2C3DA72FB80B3C00F118A3;
+			mainGroup = 81C92F4CD6EEEC7B015046BB;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
-			productRefGroup = 0D2C3DB12FB80B3C00F118A3 /* Products */;
+			productRefGroup = F51CF0EB7C0F4641104BACCE /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				0D2C3DAF2FB80B3C00F118A3 /* ConnectVPN */,
+				6884649330C2853DFF3FEB0E /* ConnectVPN */,
+				2B570FFA522A8F81474B61C3 /* ConnectVPNTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		0D2C3DAE2FB80B3C00F118A3 /* Resources */ = {
+		E1D531CEC64869BED912CE1B /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7A2C2010E424F0F1DDA165A8 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		0D2C3DAC2FB80B3C00F118A3 /* Sources */ = {
+		0B88C2D4B9C83A0B3CB3C3B8 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4E6C9EAA020856A1EA42AC9A /* AppDelegate.swift in Sources */,
+				9284A186C105E839224EE67E /* ConnectVPNApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		55131CD93D5A80CE7826B934 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DC52B78ACFDEBF92FBD2E43C /* ConnectVPNTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		9E94995FA49BB4263A598852 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6884649330C2853DFF3FEB0E /* ConnectVPN */;
+			targetProxy = 58BBEC96D9AA9718F04F9ABA /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
-		0D2C3DBE2FB80B3D00F118A3 /* Debug */ = {
+		198EF565AC21EB4E91CFE3DC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jamesju.ConnectVPNTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ConnectVPN.app/Contents/MacOS/ConnectVPN";
+			};
+			name = Debug;
+		};
+		29D252BCA3EBBAB592B4B3D9 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = YES;
@@ -162,14 +257,13 @@
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PREPROCESSOR_DEFINITIONS = (
-					"DEBUG=1",
 					"$(inherited)",
+					"DEBUG=1",
 				);
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
@@ -177,23 +271,80 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
 			};
 			name = Debug;
 		};
-		0D2C3DBF2FB80B3D00F118A3 /* Release */ = {
+		2CA71E725752904587B259F9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = ConnectVPN/ConnectVPN.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = ConnectVPN/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jamesju.ConnectVPN;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		5075795B3A1F47B4B3B82CC1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jamesju.ConnectVPNTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ConnectVPN.app/Contents/MacOS/ConnectVPN";
+			};
+			name = Release;
+		};
+		5A861AB9E278832CD814EC46 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = ConnectVPN/ConnectVPN.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = ConnectVPN/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jamesju.ConnectVPN;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		F673DA59F59BDA213BC03038 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = YES;
@@ -223,8 +374,7 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
@@ -232,119 +382,48 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
 				SWIFT_COMPILATION_MODE = wholemodule;
-			};
-			name = Release;
-		};
-		0D2C3DC12FB80B3D00F118A3 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				ENABLE_APP_SANDBOX = YES;
-				ENABLE_PREVIEWS = YES;
-				ENABLE_USER_SELECTED_FILES = readonly;
-				GENERATE_INFOPLIST_FILE = YES;
-				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
-				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
-				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
-				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
-				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
-				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
-				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
-				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
-				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
-				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
-				MACOSX_DEPLOYMENT_TARGET = 26.5;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.jamesju.ConnectVPN;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				REGISTER_APP_GROUPS = YES;
-				SDKROOT = auto;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2,7";
-				XROS_DEPLOYMENT_TARGET = 26.5;
-			};
-			name = Debug;
-		};
-		0D2C3DC22FB80B3D00F118A3 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				ENABLE_APP_SANDBOX = YES;
-				ENABLE_PREVIEWS = YES;
-				ENABLE_USER_SELECTED_FILES = readonly;
-				GENERATE_INFOPLIST_FILE = YES;
-				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
-				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
-				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
-				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
-				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
-				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
-				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
-				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
-				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
-				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
-				MACOSX_DEPLOYMENT_TARGET = 26.5;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.jamesju.ConnectVPN;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				REGISTER_APP_GROUPS = YES;
-				SDKROOT = auto;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2,7";
-				XROS_DEPLOYMENT_TARGET = 26.5;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		0D2C3DAB2FB80B3C00F118A3 /* Build configuration list for PBXProject "ConnectVPN" */ = {
+		7271D80820A79E7ECDC237C0 /* Build configuration list for PBXNativeTarget "ConnectVPNTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				0D2C3DBE2FB80B3D00F118A3 /* Debug */,
-				0D2C3DBF2FB80B3D00F118A3 /* Release */,
+				198EF565AC21EB4E91CFE3DC /* Debug */,
+				5075795B3A1F47B4B3B82CC1 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
-		0D2C3DC02FB80B3D00F118A3 /* Build configuration list for PBXNativeTarget "ConnectVPN" */ = {
+		8C9161DFCA0B7CC70396AAC0 /* Build configuration list for PBXNativeTarget "ConnectVPN" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				0D2C3DC12FB80B3D00F118A3 /* Debug */,
-				0D2C3DC22FB80B3D00F118A3 /* Release */,
+				2CA71E725752904587B259F9 /* Debug */,
+				5A861AB9E278832CD814EC46 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
+		};
+		E632AE56611301D7EDFB98B4 /* Build configuration list for PBXProject "ConnectVPN" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				29D252BCA3EBBAB592B4B3D9 /* Debug */,
+				F673DA59F59BDA213BC03038 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = 0D2C3DA82FB80B3C00F118A3 /* Project object */;
+	rootObject = 15CAE5947F3212A312998B6C /* Project object */;
 }
